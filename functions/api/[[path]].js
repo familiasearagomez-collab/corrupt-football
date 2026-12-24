@@ -3,7 +3,7 @@ function code(){return Math.random().toString(36).slice(2,8).toUpperCase()}
 function token(){return crypto.randomUUID()+crypto.randomUUID().replaceAll("-","")}
 export async function onRequest({request,env,params}){
  if(!env.DB)return json({error:"Falta configurar la base de datos D1 (binding DB)."},503);
- const parts=(params.path||[]).filter(Boolean);const method=request.method;
+ const raw=params.path||"";const parts=(Array.isArray(raw)?raw:String(raw).split("/")).filter(Boolean);const method=request.method;
  try{
   if(parts.length===1&&parts[0]==="rooms"&&method==="POST"){
    const b=await request.json();if(!b.clubName||!b.manager||!b.state)return json({error:"Faltan datos del club."},400);
